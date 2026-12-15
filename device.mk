@@ -321,4 +321,5 @@ endif
 
 # AxionOS debug mode (official README)
 PRODUCT_PRODUCT_PROPERTIES += \
-    persist.sys.ax_debug_enabled=0
+    persist.sys.ax_debug_enabled=0 \
+    persist.sys.fflag.override.settings_enable_monitor_phantom_procs=false

@@ -207,7 +207,8 @@ ro.vendor.md_auto_setup_ims=1
 ro.vendor.mtk_data_config=1
 
 # LMKD
-ro.lmk.kill_heaviest_task=true
+ro.lmk.kill_heaviest_task=false
+ro.lmk.lowmem_min_oom_score=201
 ro.lmk.use_psi=true
 ro.lmk.use_minfree_levels=false
 ro.lmk.thrashing_limit_decay=50
