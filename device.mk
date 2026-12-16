@@ -221,9 +221,11 @@ TARGET_BOARD_PLATFORM := mt6785
 # Rootdir
 PRODUCT_PACKAGES += \
     nfc_detect.sh \
+    zram_detect.sh \
     fstab.mt6785 \
     fstab.mt6785.ramdisk \
     fstab.zram \
+    fstab.zram_4g \
     init.connectivity.rc \
     init.mt6785.rc \
     init.mt6785.power.rc \

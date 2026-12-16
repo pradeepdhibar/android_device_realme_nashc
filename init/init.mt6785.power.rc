@@ -150,7 +150,7 @@ on enable-low-power
     write /proc/sys/vm/watermark_scale_factor 125
     write /sys/kernel/mm/swap/vma_ra_enabled false
 
-    swapon_all /vendor/etc/fstab.zram
+    trigger zram-swapon
 
     # VFS Cache Pressure
     write /proc/sys/vm/vfs_cache_pressure 40
@@ -163,6 +163,18 @@ on enable-low-power
 
     # Enable PowerHAL hint processing
     setprop vendor.powerhal.init 1
+
+service vendor.zram_detect /vendor/bin/zram_detect.sh
+    class early_hal
+    user system
+    group system
+    oneshot
+
+on zram-swapon && property:vendor.zram.size_mode=4g
+    swapon_all /vendor/etc/fstab.zram_4g
+
+on zram-swapon && property:vendor.zram.size_mode=75pct
+    swapon_all /vendor/etc/fstab.zram
 
 on property:sys.boot_completed=1
     trigger enable-low-power
