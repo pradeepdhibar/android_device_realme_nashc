@@ -1,0 +1,16 @@
+cc_library_shared {
+    name: "libvtgui_shim",
+    system_ext_specific: true,
+    compile_multilib: "64",
+    srcs: ["libvtgui_shim.cpp"],
+    cppflags: [
+        "-fno-rtti",
+        "-fno-exceptions",
+    ],
+    ldflags: ["-Wl,-Bsymbolic"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+        "libutils",
+    ],
+}

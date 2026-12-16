@@ -40,7 +40,16 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libsink-mtk.so': blob_fixup()
         .add_needed('libaudioclient_shim.so'),
     'system_ext/lib64/libsource.so': blob_fixup()
-        .add_needed('libui_shim.so'),
+        .add_needed('libui_shim.so')
+        .add_needed('libvtgui_shim.so')
+        .binary_regex_replace(
+            b'_ZN7android11BufferQueue17createBufferQueueEPNS_2spINS_22IGraphicBufferProducerEEEPNS1_INS_22IGraphicBufferConsumerEEEb',
+            b'vt_shim_createBufferQueue'.ljust(119, b'\x00'),
+        )
+        .binary_regex_replace(
+            b'\x60\xa2\x02\x91\x89\x4e\x40\xf9\x81\xa2\x02\x91',
+            b'\x60\xe2\x02\x91\x89\x4e\x40\xf9\x81\xe2\x02\x91',
+        ),
     'system_ext/priv-app/ImsService/ImsService.apk': blob_fixup()
         .apktool_patch('ims-patches'),
     'odm/lib64/libosenseaidlhalclient.so': blob_fixup()

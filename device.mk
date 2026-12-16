@@ -306,10 +306,11 @@ $(call inherit-product, vendor/realme/nashc/nashc-vendor.mk)
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_ENABLE_UFFD_GC := false
 
-# Android 13 MediaTek RIL compatibility
+# Android 13 MediaTek RIL & ViLTE compatibility
 PRODUCT_PACKAGES += \
     libbinder-v33 \
-    libutils-v33
+    libutils-v33 \
+    libvtgui_shim
 
 # Optional OplusCamera standalone port
 ifneq ($(WITH_OPLUS_CAMERA),false)
