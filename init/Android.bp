@@ -17,6 +17,12 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "fstab.zram_4g",
+    src: "fstab.zram_4g",
+    vendor: true,
+}
+
+prebuilt_etc {
     name: "init.connectivity.rc",
     src: "init.connectivity.rc",
     sub_dir: "init/hw",
@@ -75,5 +81,11 @@ prebuilt_etc {
 sh_binary {
     name: "nfc_detect.sh",
     src: "nfc_detect.sh",
+    vendor: true,
+}
+
+sh_binary {
+    name: "zram_detect.sh",
+    src: "zram_detect.sh",
     vendor: true,
 }

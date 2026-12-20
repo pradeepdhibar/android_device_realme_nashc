@@ -1,0 +1,21 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+android_app_import {
+    name: "EngineerMode",
+    apk: "EngineerMode.apk",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    product_specific: true,
+}
+
+prebuilt_etc {
+    name: "hiddenapi-package-whitelist-engineermode.xml",
+    src: "hiddenapi-package-whitelist-engineermode.xml",
+    sub_dir: "sysconfig",
+    product_specific: true,
+}

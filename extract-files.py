@@ -40,7 +40,16 @@ blob_fixups: blob_fixups_user_type = {
     'system_ext/lib64/libsink-mtk.so': blob_fixup()
         .add_needed('libaudioclient_shim.so'),
     'system_ext/lib64/libsource.so': blob_fixup()
-        .add_needed('libui_shim.so'),
+        .add_needed('libui_shim.so')
+        .add_needed('libvtgui_shim.so')
+        .binary_regex_replace(
+            b'_ZN7android11BufferQueue17createBufferQueueEPNS_2spINS_22IGraphicBufferProducerEEEPNS1_INS_22IGraphicBufferConsumerEEEb',
+            b'vt_shim_createBufferQueue'.ljust(119, b'\x00'),
+        )
+        .binary_regex_replace(
+            b'\x60\xa2\x02\x91\x89\x4e\x40\xf9\x81\xa2\x02\x91',
+            b'\x60\xe2\x02\x91\x89\x4e\x40\xf9\x81\xe2\x02\x91',
+        ),
     'system_ext/priv-app/ImsService/ImsService.apk': blob_fixup()
         .apktool_patch('ims-patches'),
     'odm/lib64/libosenseaidlhalclient.so': blob_fixup()
@@ -69,7 +78,7 @@ blob_fixups: blob_fixups_user_type = {
         .binary_regex_replace(b'\x34\xE8\x87\x40\xB9', b'\x34\x28\x02\x80\x52'),
     ('vendor/bin/mnld', 'vendor/lib64/libaalservice.so', 'vendor/lib64/libcam.utils.sensorprovider.so', 'vendor/lib64/liboplus_mtkcam_lightsensorprovider.so'): blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
-    'vendor/lib64/hw/audio.primary.mt6785.so': blob_fixup()
+    'vendor/lib/hw/audio.primary.mt6785.so': blob_fixup()
         .replace_needed('libalsautils.so', 'libalsautils-v31.so'),
     ('vendor/lib64/libcodec2_mtk_vdec.so', 'vendor/lib64/libcodec2_mtk_venc.so'): blob_fixup()
         .replace_needed(

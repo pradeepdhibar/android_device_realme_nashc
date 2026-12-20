@@ -221,9 +221,11 @@ TARGET_BOARD_PLATFORM := mt6785
 # Rootdir
 PRODUCT_PACKAGES += \
     nfc_detect.sh \
+    zram_detect.sh \
     fstab.mt6785 \
     fstab.mt6785.ramdisk \
     fstab.zram \
+    fstab.zram_4g \
     init.connectivity.rc \
     init.mt6785.rc \
     init.mt6785.power.rc \
@@ -306,10 +308,16 @@ $(call inherit-product, vendor/realme/nashc/nashc-vendor.mk)
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_ENABLE_UFFD_GC := false
 
-# Android 13 MediaTek RIL compatibility
+# Android 13 MediaTek RIL & ViLTE compatibility
 PRODUCT_PACKAGES += \
     libbinder-v33 \
-    libutils-v33
+    libutils-v33 \
+    libvtgui_shim
+
+# EngineerMode (MTK Band Lock)
+PRODUCT_PACKAGES += \
+    EngineerMode \
+    hiddenapi-package-whitelist-engineermode.xml
 
 # Optional OplusCamera standalone port
 ifneq ($(WITH_OPLUS_CAMERA),false)
@@ -320,4 +328,5 @@ endif
 
 # AxionOS debug mode (official README)
 PRODUCT_PRODUCT_PROPERTIES += \
-    persist.sys.ax_debug_enabled=0
+    persist.sys.ax_debug_enabled=0 \
+    persist.sys.fflag.override.settings_enable_monitor_phantom_procs=false
