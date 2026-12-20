@@ -314,6 +314,11 @@ PRODUCT_PACKAGES += \
     libutils-v33 \
     libvtgui_shim
 
+# EngineerMode (MTK Band Lock)
+PRODUCT_PACKAGES += \
+    EngineerMode \
+    hiddenapi-package-whitelist-engineermode.xml
+
 # Optional OplusCamera standalone port
 ifneq ($(WITH_OPLUS_CAMERA),false)
 ifeq ($(WITH_OPLUS_CAMERA),true)
